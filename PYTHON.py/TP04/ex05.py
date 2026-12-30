@@ -1,15 +1,14 @@
-ch = input("Saisir une chaine de caracteres : ")
-rt = ""
-i = 0
+N = int(input("Donner N : "))
 
-while i < len(ch):
-    nb = 1
-    for d in ch[i+1:]:
-        if ch[i] != d:
-            break
-        nb += 1
+for n in range(1, N + 1):
+    temp = n
+    nb_chiffres = len(str(n))
+    somme = 0
 
-    rt = rt + ch[i] + str(nb)
-    i += nb
+    while temp > 0:
+        chiffre = temp % 10
+        somme += chiffre ** nb_chiffres
+        temp //= 10
 
-print(rt)
+    if somme == n:
+        print(n)
